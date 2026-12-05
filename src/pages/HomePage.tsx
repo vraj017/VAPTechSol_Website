@@ -19,7 +19,7 @@ import {
   ScrollReveal 
 } from '../components/AnimatedIcons.tsx';
 import { 
-  ArrowRight, ChevronDown, ChevronUp, Mail, ExternalLink, GitCompare, Database, Sparkles, Lock
+  ArrowRight, ChevronDown, ChevronUp, Mail, ExternalLink, GitCompare, Database, Sparkles, Lock, ShieldAlert, Wrench
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -352,7 +352,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                   <span className={`block text-[10px] font-medium ${
                     featuredProduct === 'align' ? 'text-orange-100' : 'text-[#737785]'
-                  }`}>Code Differ & Beautifier</span>
+                  }`}>Diff, SQL & 13 Dev Tools</span>
                 </span>
               </button>
             </div>
@@ -454,15 +454,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <ScrollReveal direction="left" className="lg:col-span-6 space-y-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-[#ff6b00] text-xs font-bold tracking-wide shadow-xs">
                   <AnimatedTerminalIcon size={16} />
-                  <span>DEVELOPER SUITE • IN-BROWSER CODE UTILITY</span>
+                  <span>OFFLINE PWA • ALL-IN-ONE DEVELOPER SUITE</span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#111c2d] tracking-tight leading-snug">
-                  Align: Fast Code Differ, SQL Normalizer & Beautifier
+                  Align: Code Compare, SQL Studio, Beautifier & 13 Dev Tools
                 </h3>
 
                 <p className="text-base text-[#424653] leading-relaxed max-w-xl">
-                  A high-performance developer workspace for comparing code diffs side-by-side, aligning SQL queries across dialects, and beautifying multi-language files with zero server transmissions.
+                  A 100% client-side, offline-capable PWA workspace featuring Monaco diffing for 30+ languages, 5-dialect SQL comparison, multi-language formatting, GFM Markdown Studio, Secret Shield masking, and 13 instant developer utilities.
                 </p>
 
                 {/* 4 Features Grid */}
@@ -470,40 +470,40 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
                       <GitCompare className="w-5 h-5 text-[#ff6b00]" />
-                      <span>Monaco Code Diff</span>
+                      <span>Monaco Diff & SQL (5 Dialects)</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Instant split and inline diffing powered by Monaco with syntax highlighting for 15+ languages.
+                      Split/Unified views, JSON Key-Sort, line merge, Change Inspector, PR Notes, HTML reports, and .patch exports.
                     </p>
                   </div>
 
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
-                      <Database className="w-5 h-5 text-[#ff6b00]" />
-                      <span>SQL Dialect Compare</span>
+                      <ShieldAlert className="w-5 h-5 text-emerald-600" />
+                      <span>Secret Shield & Offline PWA</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Compare queries, normalize keywords, and format across PostgreSQL, T-SQL, and MySQL.
+                      Auto-masks API keys & credentials. Install locally for offline use in Premium White or Dark Mode with Ctrl+K navigation.
                     </p>
                   </div>
 
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
                       <Sparkles className="w-5 h-5 text-[#ff6b00]" />
-                      <span>Code Beautifier</span>
+                      <span>Beautifier & Markdown Studio</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Clean indentation, bracket alignment, and unpacking for JSON, JS, TS, HTML, and CSS.
+                      Format JS, TS, JSON, HTML, CSS & SQL (35+ syntax languages) plus a dual-pane GFM Markdown editor with live metrics.
                     </p>
                   </div>
 
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
-                      <Lock className="w-5 h-5 text-emerald-600" />
-                      <span>100% In-Browser Privacy</span>
+                      <Wrench className="w-5 h-5 text-[#1053D4]" />
+                      <span>13-Tool Dev Toolbox + Extras</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Zero server logs or tracking. Your confidential enterprise code never leaves the browser memory.
+                      Smart Detect clipboard routing, Regex Lab, JWT, Gzip, Cron, Hash & SHA, UUID/ULID, plus a Destress Zone for breaks.
                     </p>
                   </div>
                 </div>
@@ -516,7 +516,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     className="cursor-pointer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e05e00] text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all active:scale-[0.99] group"
                   >
                     <Sparkles className="w-4 h-4" />
-                    <span>Launch Align Live (Free)</span>
+                    <span>Launch Align Live (Free PWA)</span>
                     <ExternalLink className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                   </a>
 
@@ -524,7 +524,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate('products')}
                     className="cursor-pointer inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-[#d0daf2] hover:border-[#ff6b00] text-[#111c2d] hover:text-[#ff6b00] text-sm font-semibold transition-all shadow-xs"
                   >
-                    <span>View in Product Labs</span>
+                    <span>Explore All Align Capabilities</span>
                   </button>
                 </div>
               </ScrollReveal>

@@ -4,7 +4,8 @@ import {
   Radio, Volume2, MapPin, Compass, CheckCircle2,
   Server, Cpu, Layers, GitBranch, ArrowRight,
   Lock, Globe, TrendingUp, FileDiff, Sparkles,
-  Moon, Sun, Copy, Check, ExternalLink, GitCompare, Play
+  Moon, Sun, Copy, Check, ExternalLink, GitCompare, Play,
+  ShieldAlert, Command, FileText, Wrench, Download, EyeOff
 } from 'lucide-react';
 import { 
   AnimatedTerminalIcon, 
@@ -467,12 +468,14 @@ export const RideSyncPhonePreview: React.FC<{ interactive?: boolean }> = ({ inte
 
 // Interactive Align Web Studio Preview
 export const AlignEditorPreview: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'diff' | 'sql' | 'beautify'>('diff');
-  const [isDark, setIsDark] = useState(true);
+  const [activeTab, setActiveTab] = useState<'diff' | 'sql' | 'beautify' | 'markdown' | 'toolbox'>('diff');
+  const [isDark, setIsDark] = useState(false); // Starts in Premium White by default
   const [isSplit, setIsSplit] = useState(true);
   const [formatted, setFormatted] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [sqlDialect, setSqlDialect] = useState<'PostgreSQL' | 'T-SQL' | 'MySQL'>('PostgreSQL');
+  const [shieldMasked, setShieldMasked] = useState(true);
+  const [sqlDialect, setSqlDialect] = useState<'PostgreSQL' | 'T-SQL' | 'MySQL' | 'Oracle'>('PostgreSQL');
+  const [activeTool, setActiveTool] = useState<'jwt' | 'regex' | 'cron' | 'hash'>('jwt');
 
   const handleCopy = () => {
     setCopied(true);
@@ -484,46 +487,61 @@ export const AlignEditorPreview: React.FC = () => {
     setTimeout(() => setFormatted(false), 2200);
   };
 
+  const tabItems = [
+    { id: 'diff', label: 'Code Compare', icon: GitCompare },
+    { id: 'sql', label: 'SQL Compare', icon: Database },
+    { id: 'beautify', label: 'Beautifier', icon: Sparkles },
+    { id: 'markdown', label: 'Markdown', icon: FileText },
+    { id: 'toolbox', label: 'Dev Toolbox', icon: Wrench },
+  ] as const;
+
   return (
-    <div className={`relative w-full max-w-[560px] mx-auto rounded-2xl border transition-all duration-300 shadow-2xl overflow-hidden font-sans text-xs ${
+    <div className={`relative w-full max-w-[580px] mx-auto rounded-2xl border transition-all duration-300 shadow-2xl overflow-hidden font-sans text-xs ${
       isDark 
         ? 'bg-[#0f1117] border-[#2d3348] text-slate-200' 
-        : 'bg-[#fcfdff] border-[#d8e0f0] text-slate-800'
+        : 'bg-[#ffffff] border-[#d0daf2] text-slate-800'
     }`}>
       {/* 1. Browser/App Header Bar */}
-      <div className={`px-4 py-3 flex items-center justify-between border-b transition-colors ${
-        isDark ? 'bg-[#161a26] border-[#262c3e]' : 'bg-[#f1f4fb] border-[#e2e8f5]'
+      <div className={`px-3.5 py-2.5 flex items-center justify-between border-b transition-colors ${
+        isDark ? 'bg-[#161a26] border-[#262c3e]' : 'bg-[#f4f7fd] border-[#e2e8f5]'
       }`}>
-        {/* Window controls */}
+        {/* Window controls & Brand */}
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-[#ef4444]" />
-            <span className="w-3 h-3 rounded-full bg-[#f59e0b]" />
-            <span className="w-3 h-3 rounded-full bg-[#10b981]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]" />
           </div>
-          <div className="hidden sm:flex items-center gap-1.5 ml-2 font-mono text-[11px] font-bold text-[#ff6b00]">
+          <div className="flex items-center gap-1.5 ml-1.5 font-mono text-[11px] font-bold text-[#ff6b00]">
             <span>Align</span>
-            <span className={`text-[9px] uppercase px-1.5 py-0.2 rounded font-semibold ${
-              isDark ? 'bg-orange-500/20 text-orange-300' : 'bg-orange-100 text-orange-700'
+            <span className={`text-[9px] uppercase px-1.5 py-0.5 rounded font-semibold ${
+              isDark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-100 text-emerald-700'
             }`}>
-              Studio
+              Offline PWA
             </span>
           </div>
         </div>
 
         {/* Browser URL pill */}
-        <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono border transition-colors ${
+        <div className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono border transition-colors ${
           isDark 
             ? 'bg-[#0d0f15] border-[#2a3045] text-slate-300' 
             : 'bg-white border-[#d8e0f0] text-slate-600 shadow-2xs'
         }`}>
-          <Lock className="w-3 h-3 text-emerald-500" />
+          <Lock className="w-2.5 h-2.5 text-emerald-500" />
           <span className="font-semibold text-[#1053D4]">align</span>
           <span>.vaptechsol.com</span>
         </div>
 
-        {/* Quick controls (Theme toggle & Live link) */}
+        {/* Quick controls (Ctrl+K, Theme toggle & Live link) */}
         <div className="flex items-center gap-1.5">
+          <span className={`hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono border ${
+            isDark ? 'bg-[#1b2030] border-[#2e364f] text-slate-300' : 'bg-white border-[#d8e0f0] text-slate-500'
+          }`} title="Command Palette">
+            <Command className="w-2.5 h-2.5" />
+            <span>K</span>
+          </span>
+
           <button
             onClick={() => setIsDark(!isDark)}
             aria-label="Toggle theme"
@@ -532,7 +550,7 @@ export const AlignEditorPreview: React.FC = () => {
                 ? 'bg-[#1f2537] border-[#2e364f] hover:bg-[#283047] text-amber-300' 
                 : 'bg-white border-[#d8e0f0] hover:bg-slate-100 text-slate-700'
             }`}
-            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            title={isDark ? 'Switch to Premium White' : 'Switch to Dark Mode'}
           >
             {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           </button>
@@ -541,85 +559,83 @@ export const AlignEditorPreview: React.FC = () => {
             href="https://align.vaptechsol.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ff6b00] hover:bg-[#e05e00] text-white text-[11px] font-bold transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ff6b00] hover:bg-[#e05e00] text-white text-[10px] font-bold transition-all shadow-xs cursor-pointer"
             title="Open Live Web App in New Tab"
           >
-            <span>Live</span>
+            <span>Open</span>
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>
       </div>
 
       {/* 2. Primary Navigation Tabs */}
-      <div className={`px-3 py-2 flex items-center justify-between border-b gap-2 overflow-x-auto ${
-        isDark ? 'bg-[#121622] border-[#222839]' : 'bg-[#f7f9fd] border-[#e7edf7]'
+      <div className={`px-3 py-2 flex items-center gap-1 border-b overflow-x-auto ${
+        isDark ? 'bg-[#121622] border-[#222839]' : 'bg-[#f8faff] border-[#e7edf7]'
       }`}>
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setActiveTab('diff')}
-            className={`cursor-pointer px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold flex items-center gap-1.5 transition-all ${
-              activeTab === 'diff'
-                ? 'bg-[#ff6b00] text-white shadow-xs'
-                : isDark 
-                  ? 'text-slate-400 hover:text-white hover:bg-[#1a2030]' 
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-            }`}
-          >
-            <GitCompare className="w-3.5 h-3.5" />
-            <span>Code Compare</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('sql')}
-            className={`cursor-pointer px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold flex items-center gap-1.5 transition-all ${
-              activeTab === 'sql'
-                ? 'bg-[#ff6b00] text-white shadow-xs'
-                : isDark 
-                  ? 'text-slate-400 hover:text-white hover:bg-[#1a2030]' 
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-            }`}
-          >
-            <Database className="w-3.5 h-3.5" />
-            <span>SQL Compare</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('beautify')}
-            className={`cursor-pointer px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold flex items-center gap-1.5 transition-all ${
-              activeTab === 'beautify'
-                ? 'bg-[#ff6b00] text-white shadow-xs'
-                : isDark 
-                  ? 'text-slate-400 hover:text-white hover:bg-[#1a2030]' 
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Beautifier</span>
-          </button>
-        </div>
-
-        {/* Secondary context controls */}
-        <div className="flex items-center gap-1.5">
-          {activeTab === 'diff' && (
+        {tabItems.map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTab === tab.id;
+          return (
             <button
-              onClick={() => setIsSplit(!isSplit)}
-              className={`cursor-pointer px-2.5 py-1 rounded text-[10px] font-mono font-semibold border transition-all ${
-                isDark 
-                  ? 'bg-[#1b2234] border-[#2e374f] text-slate-300 hover:border-slate-500' 
-                  : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400 shadow-2xs'
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`cursor-pointer whitespace-nowrap px-2.5 py-1.5 rounded-lg font-mono text-[10px] sm:text-[11px] font-bold flex items-center gap-1.5 transition-all ${
+                active
+                  ? 'bg-[#ff6b00] text-white shadow-xs'
+                  : isDark 
+                    ? 'text-slate-400 hover:text-white hover:bg-[#1a2030]' 
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
               }`}
             >
-              {isSplit ? 'Split: Side-by-Side' : 'Split: Inline'}
+              <Icon className="w-3 h-3" />
+              <span>{tab.label}</span>
             </button>
-          )}
+          );
+        })}
+      </div>
 
-          {activeTab === 'sql' && (
+      {/* 3. Context Toolbar */}
+      <div className={`px-3.5 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b text-[10px] font-mono ${
+        isDark ? 'bg-[#0e121c] border-[#222839] text-slate-400' : 'bg-white border-[#edf2fb] text-slate-600'
+      }`}>
+        {activeTab === 'diff' && (
+          <>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => setIsSplit(!isSplit)}
+                className={`cursor-pointer px-2 py-0.5 rounded border font-semibold transition-all ${
+                  isDark ? 'bg-[#1b2234] border-[#2e374f] text-slate-200' : 'bg-[#f4f7fc] border-[#d8e0f0] text-slate-700'
+                }`}
+              >
+                {isSplit ? 'Split View' : 'Unified View'}
+              </button>
+              <button
+                onClick={() => setShieldMasked(!shieldMasked)}
+                className={`cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded border font-semibold transition-all ${
+                  shieldMasked
+                    ? isDark ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300' : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    : isDark ? 'bg-amber-500/15 border-amber-500/30 text-amber-300' : 'bg-amber-50 border-amber-200 text-amber-700'
+                }`}
+              >
+                <ShieldAlert className="w-3 h-3" />
+                <span>{shieldMasked ? 'Secret Shield: Masked' : 'Secret Shield: Exposed'}</span>
+              </button>
+            </div>
+            <div className="flex items-center gap-1.5 text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-[#1053D4] font-bold">94% Match</span>
+              <span className="hidden sm:inline text-slate-400">.patch · PR Notes</span>
+            </div>
+          </>
+        )}
+
+        {activeTab === 'sql' && (
+          <>
             <div className="flex items-center gap-1">
-              {(['PostgreSQL', 'T-SQL', 'MySQL'] as const).map(d => (
+              {(['PostgreSQL', 'T-SQL', 'MySQL', 'Oracle'] as const).map(d => (
                 <button
                   key={d}
                   onClick={() => setSqlDialect(d)}
-                  className={`cursor-pointer px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all ${
+                  className={`cursor-pointer px-2 py-0.5 rounded text-[10px] font-bold transition-all ${
                     sqlDialect === d
                       ? 'bg-[#1053D4] text-white'
                       : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
@@ -629,126 +645,152 @@ export const AlignEditorPreview: React.FC = () => {
                 </button>
               ))}
             </div>
-          )}
+            <span className="text-emerald-600 font-semibold">Comments Stripped • UPPERCASE</span>
+          </>
+        )}
 
-          {activeTab === 'beautify' && (
+        {activeTab === 'beautify' && (
+          <>
+            <div className="flex items-center gap-2">
+              <span className="font-semibold">JS / TS / JSON / HTML / CSS / SQL</span>
+              <span className="hidden sm:inline text-slate-400">2 spaces · Wrap 100</span>
+            </div>
             <button
               onClick={handleFormat}
-              className="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-[#1053D4] hover:bg-[#0c44b0] text-white transition-all shadow-xs active:scale-95"
+              className="cursor-pointer inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#1053D4] hover:bg-[#0c44b0] text-white font-bold transition-all active:scale-95"
             >
               <Sparkles className="w-3 h-3" />
-              <span>{formatted ? '✓ Aligned!' : 'Format & Align'}</span>
+              <span>{formatted ? '✓ Beautified!' : 'Format Code'}</span>
             </button>
-          )}
-        </div>
+          </>
+        )}
+
+        {activeTab === 'markdown' && (
+          <>
+            <span className="font-semibold">GFM Split Preview • Auto-Saved</span>
+            <span className="text-[#1053D4] font-bold">142 words · 1 min read · .md / .html</span>
+          </>
+        )}
+
+        {activeTab === 'toolbox' && (
+          <>
+            <span className="inline-flex items-center gap-1 font-bold text-[#ff6b00]">
+              <Sparkles className="w-3 h-3" />
+              <span>Smart Detect Clipboard + 13 Offline Tools</span>
+            </span>
+            <span className="text-emerald-600 font-semibold">Web Crypto API</span>
+          </>
+        )}
       </div>
 
-      {/* 3. Interactive Code Canvas */}
-      <div className="p-3 sm:p-4 min-h-[300px] flex flex-col justify-between font-mono text-[11px] sm:text-xs">
+      {/* 4. Interactive Code / Workspace Canvas */}
+      <div className="p-3 sm:p-4 min-h-[290px] flex flex-col justify-between font-mono text-[11px] sm:text-xs">
         {/* TAB 1: CODE COMPARE / DIFF VIEW */}
         {activeTab === 'diff' && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-[10px] text-slate-400 pb-1 border-b border-dashed border-slate-700/40">
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>Language: TypeScript</span>
-              </span>
-              <span className="text-emerald-400 font-semibold">+2 additions, -2 deletions</span>
-            </div>
-
+          <div className="space-y-2.5">
             {isSplit ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {/* Original side */}
                 <div className={`p-2.5 rounded-xl border ${
-                  isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f4f7fc] border-[#d8e0f0]'
+                  isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
                 }`}>
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
-                    <span>Original Code</span>
-                    <span className="text-rose-400 font-mono">- legacy</span>
+                    <span>Original (Left)</span>
+                    <span className="text-rose-500 font-mono">- legacy</span>
                   </div>
                   <div className="space-y-1 overflow-x-auto leading-relaxed">
-                    <div className="text-slate-400">1  <span className="text-purple-400">export async function</span> <span className="text-blue-400">login</span>(req) &#123;</div>
-                    <div className="bg-rose-500/15 text-rose-300 px-1 rounded border-l-2 border-rose-500">2-   <span className="text-purple-400">const</span> res = <span className="text-purple-400">await</span> legacyAuth(req);</div>
-                    <div className="bg-rose-500/15 text-rose-300 px-1 rounded border-l-2 border-rose-500">3-   <span className="text-purple-400">if</span> (!res.ok) <span className="text-purple-400">return null</span>;</div>
-                    <div className="text-slate-400">4    <span className="text-purple-400">return</span> res.user;</div>
-                    <div className="text-slate-400">5  &#125;</div>
+                    <div>1  <span className="text-purple-500">const</span> api = &#123;</div>
+                    <div className={`px-1 rounded border-l-2 border-rose-500 ${isDark ? 'bg-rose-500/15 text-rose-300' : 'bg-rose-50 text-rose-700'}`}>
+                      2-   key: <span className="text-amber-600">"{shieldMasked ? 'sk_live_••••••••' : 'sk_live_99a4f2b1'}"</span>,
+                    </div>
+                    <div className={`px-1 rounded border-l-2 border-rose-500 ${isDark ? 'bg-rose-500/15 text-rose-300' : 'bg-rose-50 text-rose-700'}`}>
+                      3-   mode: <span className="text-amber-600">"v1"</span>
+                    </div>
+                    <div>4  &#125;;</div>
                   </div>
                 </div>
 
                 {/* Modified side */}
                 <div className={`p-2.5 rounded-xl border ${
-                  isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f4f7fc] border-[#d8e0f0]'
+                  isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
                 }`}>
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
-                    <span>Modified Code</span>
-                    <span className="text-emerald-400 font-mono">+ modern</span>
+                    <span>Modified (Right)</span>
+                    <span className="text-emerald-600 font-mono">+ merged</span>
                   </div>
                   <div className="space-y-1 overflow-x-auto leading-relaxed">
-                    <div className="text-slate-400">1  <span className="text-purple-400">export async function</span> <span className="text-blue-400">login</span>(req) &#123;</div>
-                    <div className="bg-emerald-500/15 text-emerald-300 px-1 rounded border-l-2 border-emerald-500">2+   <span className="text-purple-400">const</span> res = <span className="text-purple-400">await</span> modernSSOAuth(req);</div>
-                    <div className="bg-emerald-500/15 text-emerald-300 px-1 rounded border-l-2 border-emerald-500">3+   <span className="text-purple-400">if</span> (!res.ok) <span className="text-purple-400">throw new</span> AuthError();</div>
-                    <div className="text-slate-400">4    <span className="text-purple-400">return</span> res.user;</div>
-                    <div className="text-slate-400">5  &#125;</div>
+                    <div>1  <span className="text-purple-500">const</span> api = &#123;</div>
+                    <div className={`px-1 rounded border-l-2 border-emerald-500 ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-800'}`}>
+                      2+   key: process.env.API_KEY,
+                    </div>
+                    <div className={`px-1 rounded border-l-2 border-emerald-500 ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-800'}`}>
+                      3+   mode: <span className="text-emerald-600">"v2-sorted"</span>
+                    </div>
+                    <div>4  &#125;;</div>
                   </div>
                 </div>
               </div>
             ) : (
               /* Inline Unified View */
               <div className={`p-3 rounded-xl border overflow-x-auto space-y-1 leading-relaxed ${
-                isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f4f7fc] border-[#d8e0f0]'
+                isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
               }`}>
-                <div className="text-slate-400">1    <span className="text-purple-400">export async function</span> <span className="text-blue-400">login</span>(req) &#123;</div>
-                <div className="bg-rose-500/15 text-rose-300 px-1.5 py-0.5 rounded border-l-2 border-rose-500">2-   <span className="text-purple-400">const</span> res = <span className="text-purple-400">await</span> legacyAuth(req);</div>
-                <div className="bg-rose-500/15 text-rose-300 px-1.5 py-0.5 rounded border-l-2 border-rose-500">3-   <span className="text-purple-400">if</span> (!res.ok) <span className="text-purple-400">return null</span>;</div>
-                <div className="bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded border-l-2 border-emerald-500">2+   <span className="text-purple-400">const</span> res = <span className="text-purple-400">await</span> modernSSOAuth(req);</div>
-                <div className="bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded border-l-2 border-emerald-500">3+   <span className="text-purple-400">if</span> (!res.ok) <span className="text-purple-400">throw new</span> AuthError();</div>
-                <div className="text-slate-400">4    <span className="text-purple-400">return</span> res.user;</div>
-                <div className="text-slate-400">5  &#125;</div>
+                <div>1    <span className="text-purple-500">const</span> api = &#123;</div>
+                <div className={`px-1.5 py-0.5 rounded border-l-2 border-rose-500 ${isDark ? 'bg-rose-500/15 text-rose-300' : 'bg-rose-50 text-rose-700'}`}>
+                  2-   key: "{shieldMasked ? 'sk_live_••••••••' : 'sk_live_99a4f2b1'}",
+                </div>
+                <div className={`px-1.5 py-0.5 rounded border-l-2 border-emerald-500 ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-800'}`}>
+                  2+   key: process.env.API_KEY,
+                </div>
+                <div className={`px-1.5 py-0.5 rounded border-l-2 border-rose-500 ${isDark ? 'bg-rose-500/15 text-rose-300' : 'bg-rose-50 text-rose-700'}`}>
+                  3-   mode: "v1"
+                </div>
+                <div className={`px-1.5 py-0.5 rounded border-l-2 border-emerald-500 ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-800'}`}>
+                  3+   mode: "v2-sorted"
+                </div>
+                <div>4  &#125;;</div>
               </div>
             )}
+
+            {/* Semantic summary & Hunk bar */}
+            <div className={`px-3 py-2 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-[10px] ${
+              isDark ? 'bg-[#121622] border-[#222839]' : 'bg-[#f4f7fc] border-[#e2e8f5]'
+            }`}>
+              <span className="font-semibold">Change Inspector: 1 hunk · Hunk Merge (← / →) · JSON Key-Sort</span>
+              <span className="text-[#1053D4] font-bold">30+ Languages</span>
+            </div>
           </div>
         )}
 
         {/* TAB 2: SQL COMPARE & NORMALIZATION */}
         {activeTab === 'sql' && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-[10px] text-slate-400 pb-1 border-b border-dashed border-slate-700/40">
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-blue-400" />
-                <span>Dialect: <strong>{sqlDialect}</strong> AST Validator</span>
-              </span>
-              <span className="text-amber-400 font-semibold">Keywords Normalized (UPPERCASE)</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className={`p-2.5 rounded-xl border ${
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
+            }`}>
+              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                Raw Query (With Comments)
+              </div>
+              <div className="text-slate-500 font-mono text-[10.5px] leading-relaxed break-all">
+                -- fetch active orders<br />
+                select u.id, u.name, count(o.id) from users u left join orders o on u.id=o.uid where o.status='paid' group by u.id, u.name order by o.id desc;
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className={`p-2.5 rounded-xl border ${
-                isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f4f7fc] border-[#d8e0f0]'
-              }`}>
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                  Unformatted Input SQL
-                </div>
-                <div className="text-slate-400 font-mono text-[11px] leading-relaxed break-all">
-                  select u.id, u.name, o.total, count(o.id) from users u left join orders o on u.id=o.uid where o.status='completed' group by u.id, u.name order by o.total desc limit 10;
-                </div>
+            <div className={`p-2.5 rounded-xl border ${
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
+            }`}>
+              <div className="text-[10px] font-bold text-[#1053D4] uppercase tracking-wider mb-2 flex items-center justify-between">
+                <span>{sqlDialect} Normalized</span>
+                <span className="text-emerald-600 text-[10px]">✓ Aligned</span>
               </div>
-
-              <div className={`p-2.5 rounded-xl border ${
-                isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f4f7fc] border-[#d8e0f0]'
-              }`}>
-                <div className="text-[10px] font-bold text-blue-400 uppercase tracking-wider mb-2 flex items-center justify-between">
-                  <span>Aligned Dialect Query</span>
-                  <span className="text-emerald-400 text-[10px]">✓ Validated</span>
-                </div>
-                <div className="space-y-0.5 text-slate-300 font-mono text-[11px] leading-relaxed">
-                  <div><span className="text-blue-400 font-bold">SELECT</span></div>
-                  <div className="pl-3">u.id, u.name, o.total, <span className="text-cyan-400">COUNT</span>(o.id)</div>
-                  <div><span className="text-blue-400 font-bold">FROM</span> users u</div>
-                  <div><span className="text-blue-400 font-bold">LEFT JOIN</span> orders o <span className="text-blue-400 font-bold">ON</span> u.id = o.uid</div>
-                  <div><span className="text-blue-400 font-bold">WHERE</span> o.status = <span className="text-emerald-400">'completed'</span></div>
-                  <div><span className="text-blue-400 font-bold">GROUP BY</span> u.id, u.name</div>
-                  <div><span className="text-blue-400 font-bold">ORDER BY</span> o.total <span className="text-amber-400 font-bold">DESC</span></div>
-                  <div><span className="text-blue-400 font-bold">LIMIT</span> 10;</div>
-                </div>
+              <div className="space-y-0.5 font-mono text-[10.5px] leading-relaxed">
+                <div><span className="text-[#1053D4] font-bold">SELECT</span> u.id, u.name, <span className="text-cyan-600 font-bold">COUNT</span>(o.id)</div>
+                <div><span className="text-[#1053D4] font-bold">FROM</span> users u</div>
+                <div><span className="text-[#1053D4] font-bold">LEFT JOIN</span> orders o <span className="text-[#1053D4] font-bold">ON</span> u.id = o.uid</div>
+                <div><span className="text-[#1053D4] font-bold">WHERE</span> o.status = <span className="text-emerald-600">'paid'</span></div>
+                <div><span className="text-[#1053D4] font-bold">GROUP BY</span> u.id, u.name</div>
+                <div><span className="text-[#1053D4] font-bold">ORDER BY</span> o.id <span className="text-amber-600 font-bold">DESC</span>;</div>
               </div>
             </div>
           </div>
@@ -756,57 +798,137 @@ export const AlignEditorPreview: React.FC = () => {
 
         {/* TAB 3: BEAUTIFIER & FORMATTER */}
         {activeTab === 'beautify' && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-[10px] text-slate-400 pb-1 border-b border-dashed border-slate-700/40">
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-orange-400" />
-                <span>Multi-Language Beautifier: JSON / JS / CSS / HTML</span>
-              </span>
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between text-[10px]">
+              <span className="text-slate-500">Resizable Split Panes • Redgate-style SQL Rules</span>
               <button
                 onClick={handleCopy}
-                className="cursor-pointer flex items-center gap-1 text-slate-300 hover:text-white"
+                className="cursor-pointer flex items-center gap-1 font-bold text-[#1053D4] hover:underline"
               >
-                {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                <span>{copied ? 'Copied!' : 'Copy Code'}</span>
+                {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                <span>{copied ? 'Copied!' : 'Copy Output'}</span>
               </button>
             </div>
 
             <div className={`p-3 rounded-xl border relative transition-all ${
-              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f4f7fc] border-[#d8e0f0]'
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
             }`}>
               {formatted && (
-                <div className="absolute top-2 right-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded text-[10px] font-bold animate-pulse">
-                  Formatted in 0.18ms 🚀
+                <div className="absolute top-2 right-2 bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 px-2 py-0.5 rounded text-[10px] font-bold animate-pulse">
+                  Formatted Locally ✓
                 </div>
               )}
               <div className="space-y-1 font-mono text-[11px] leading-relaxed">
                 <div>&#123;</div>
-                <div className="pl-4"><span className="text-blue-400">"product"</span>: <span className="text-emerald-400">"Align"</span>,</div>
-                <div className="pl-4"><span className="text-blue-400">"suite"</span>: <span className="text-emerald-400">"Code Differ & Beautifier"</span>,</div>
-                <div className="pl-4"><span className="text-blue-400">"engine"</span>: <span className="text-emerald-400">"Monaco Core"</span>,</div>
-                <div className="pl-4"><span className="text-blue-400">"execution"</span>: <span className="text-emerald-400">"100% In-Browser (Zero Server Leak)"</span>,</div>
-                <div className="pl-4"><span className="text-blue-400">"languages"</span>: [</div>
-                <div className="pl-8"><span className="text-amber-400">"TypeScript"</span>, <span className="text-amber-400">"JavaScript"</span>, <span className="text-amber-400">"SQL"</span>, <span className="text-amber-400">"JSON"</span>, <span className="text-amber-400">"HTML"</span>, <span className="text-amber-400">"CSS"</span></div>
-                <div className="pl-4">],</div>
-                <div className="pl-4"><span className="text-blue-400">"author"</span>: &#123;</div>
-                <div className="pl-8"><span className="text-blue-400">"name"</span>: <span className="text-emerald-400">"VAPTechSol"</span>,</div>
-                <div className="pl-8"><span className="text-blue-400">"url"</span>: <span className="text-cyan-400">"https://vaptechsol.com"</span></div>
-                <div className="pl-4">&#125;</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"product"</span>: <span className="text-emerald-600">"Align"</span>,</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"mode"</span>: <span className="text-emerald-600">"100% Client-Side Offline PWA"</span>,</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"beautifier"</span>: [<span className="text-amber-600">"JS"</span>, <span className="text-amber-600">"TS"</span>, <span className="text-amber-600">"JSON"</span>, <span className="text-amber-600">"HTML"</span>, <span className="text-amber-600">"CSS"</span>, <span className="text-amber-600">"SQL"</span>],</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"syntaxLanguages"</span>: <span className="text-purple-500">"35+"</span>,</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"privacy"</span>: <span className="text-emerald-600">"Zero Server Transmissions"</span></div>
                 <div>&#125;</div>
               </div>
             </div>
           </div>
         )}
 
-        {/* 4. Bottom Specs & Status Pill Footer */}
+        {/* TAB 4: MARKDOWN STUDIO */}
+        {activeTab === 'markdown' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className={`p-2.5 rounded-xl border ${
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
+            }`}>
+              <div className="text-[10px] font-bold text-slate-400 uppercase mb-1.5">Markdown Source</div>
+              <div className="space-y-1 text-[10.5px] leading-relaxed text-slate-500">
+                <div># Release v2.4 Notes</div>
+                <div>- [x] Offline PWA Support</div>
+                <div>- [x] Secret Shield Masking</div>
+                <div>| Tool | Engine |</div>
+                <div>| Diff | Monaco |</div>
+              </div>
+            </div>
+            <div className={`p-2.5 rounded-xl border font-sans ${
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-white border-[#dce4f5]'
+            }`}>
+              <div className="text-[10px] font-mono font-bold text-[#ff6b00] uppercase mb-1.5">GFM Live Preview</div>
+              <div className="space-y-1.5 text-[11px]">
+                <div className="font-bold text-sm">Release v2.4 Notes</div>
+                <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
+                  <Check className="w-3 h-3" /> <span>Offline PWA Support</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
+                  <Check className="w-3 h-3" /> <span>Secret Shield Masking</span>
+                </div>
+                <div className={`p-1.5 rounded border text-[10px] font-mono ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
+                  Diff → Monaco Engine
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: DEV TOOLBOX (13 TOOLS) */}
+        {activeTab === 'toolbox' && (
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { id: 'jwt', label: 'JWT Inspector' },
+                { id: 'regex', label: 'Regex Lab' },
+                { id: 'cron', label: 'Cron Parser' },
+                { id: 'hash', label: 'Hash & SHA' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => setActiveTool(t.id as any)}
+                  className={`cursor-pointer px-2.5 py-1 rounded-md text-[10px] font-bold border transition-all ${
+                    activeTool === t.id
+                      ? 'bg-[#1053D4] border-[#1053D4] text-white'
+                      : isDark ? 'bg-[#161b28] border-[#262d42] text-slate-300' : 'bg-[#f4f7fc] border-[#dce4f5] text-slate-700'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+              <span className="px-2 py-1 text-[10px] text-slate-400">+9 more tools</span>
+            </div>
+
+            <div className={`p-2.5 rounded-xl border text-[10.5px] leading-relaxed ${
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
+            }`}>
+              {activeTool === 'jwt' && (
+                <div>
+                  <div className="text-[#ff6b00] font-bold mb-1">Decoded JWT Claims (Local Only):</div>
+                  <div>&#123; "sub": "usr_409", "role": "admin", "exp": "2026-12-31T23:59Z" &#125;</div>
+                </div>
+              )}
+              {activeTool === 'regex' && (
+                <div>
+                  <div className="text-[#ff6b00] font-bold mb-1">Pattern: /^sk_live_[a-zA-Z0-9]+$/g</div>
+                  <div className="text-emerald-600">✓ 2 matches highlighted · Capture Group $1 verified</div>
+                </div>
+              )}
+              {activeTool === 'cron' && (
+                <div>
+                  <div className="text-[#ff6b00] font-bold mb-1">Expression: 0 9 * * 1-5</div>
+                  <div>"At 09:00 AM, Monday through Friday" • Next 5 run times computed locally</div>
+                </div>
+              )}
+              {activeTool === 'hash' && (
+                <div>
+                  <div className="text-[#ff6b00] font-bold mb-1">SHA-256 Digest (Web Crypto API):</div>
+                  <div className="break-all text-slate-500">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* 5. Bottom Specs & Status Pill Footer */}
         <div className={`mt-3 pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[10px] ${
           isDark ? 'border-[#222839] text-slate-400' : 'border-[#e5eaf2] text-slate-600'
         }`}>
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-            <span className="font-semibold text-emerald-400">Zero Server-Side Storage</span>
-            <span>•</span>
-            <span>Monaco Diff Engine</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+            <span className="font-semibold text-emerald-600">100% Client-Side • Zero Server Storage</span>
           </div>
 
           <a
