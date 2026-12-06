@@ -19,7 +19,7 @@ import {
   ScrollReveal 
 } from '../components/AnimatedIcons.tsx';
 import { 
-  ArrowRight, ChevronDown, ChevronUp, Mail, ExternalLink, GitCompare, Database, Sparkles, Lock, ShieldAlert, Wrench
+  ArrowRight, ChevronDown, ChevronUp, Mail, ExternalLink, GitCompare, Database, Sparkles, Lock, ShieldAlert, Wrench, Palette, Code
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -352,7 +352,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                   <span className={`block text-[10px] font-medium ${
                     featuredProduct === 'align' ? 'text-orange-100' : 'text-[#737785]'
-                  }`}>Diff, SQL & 13 Dev Tools</span>
+                  }`}>8+ Studios • 5 Design • 16 Dev Tools</span>
                 </span>
               </button>
             </div>
@@ -451,64 +451,72 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {featuredProduct === 'align' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-2">
               {/* Left Content */}
-              <ScrollReveal direction="left" className="lg:col-span-6 space-y-6">
+              <ScrollReveal direction="left" className="lg:col-span-6 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-[#ff6b00] text-xs font-bold tracking-wide shadow-xs">
                   <AnimatedTerminalIcon size={16} />
-                  <span>OFFLINE PWA • ALL-IN-ONE DEVELOPER SUITE</span>
+                  <span>OFFLINE PWA • 8+ STUDIOS • 5 DESIGN • 16 DEV TOOLS</span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#111c2d] tracking-tight leading-snug">
-                  Align: Code Compare, SQL Studio, Beautifier & 13 Dev Tools
+                  Align: Diff, Design Studio, Live Preview & 16 Dev Utilities
                 </h3>
 
                 <p className="text-base text-[#424653] leading-relaxed max-w-xl">
-                  A 100% client-side, offline-capable PWA workspace featuring Monaco diffing for 30+ languages, 5-dialect SQL comparison, multi-language formatting, GFM Markdown Studio, Secret Shield masking, and 13 instant developer utilities.
+                  A 100% client-side offline PWA featuring Code & Visual Screenshot Diff, 5-dialect SQL Compare, Beautifier, Markdown Studio, HTML/CSS Live Preview, Mermaid Diagrams, a 5-tool Design Studio, and 16 Dev Utilities with Smart Paste Auto-Detection.
                 </p>
+
+                {/* Headline Stats Badges */}
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-3 py-1 rounded-full bg-white border border-blue-200 text-[#1053D4] text-[11px] font-bold shadow-2xs">8+ Workspaces & Studios</span>
+                  <span className="px-3 py-1 rounded-full bg-white border border-orange-200 text-[#ff6b00] text-[11px] font-bold shadow-2xs">5 Design Studio Tools</span>
+                  <span className="px-3 py-1 rounded-full bg-white border border-blue-200 text-[#1053D4] text-[11px] font-bold shadow-2xs">16 Quick Dev Utilities</span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold shadow-2xs">100% Offline PWA</span>
+                </div>
 
                 {/* 4 Features Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
                       <GitCompare className="w-5 h-5 text-[#ff6b00]" />
-                      <span>Monaco Diff & SQL (5 Dialects)</span>
+                      <span>Code, Visual & SQL Diff</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Split/Unified views, JSON Key-Sort, line merge, Change Inspector, PR Notes, HTML reports, and .patch exports.
+                      Drag & drop 30+ languages, HTML5 Canvas Pixel Screenshot Diff, 5 SQL dialects, 1-click hunk merge, and Secret Shield.
                     </p>
                   </div>
 
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
-                      <ShieldAlert className="w-5 h-5 text-emerald-600" />
-                      <span>Secret Shield & Offline PWA</span>
+                      <Palette className="w-5 h-5 text-[#ff6b00]" />
+                      <span>5-Tool Design Studio</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Auto-masks API keys & credentials. Install locally for offline use in Premium White or Dark Mode with Ctrl+K navigation.
+                      Tailwind 50–950 Colors & WCAG contrast, Shadows/Glassmorphism, Gradients, SVG → React JSX, and Flexbox/Grid + clamp().
                     </p>
                   </div>
 
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
-                      <Sparkles className="w-5 h-5 text-[#ff6b00]" />
-                      <span>Beautifier & Markdown Studio</span>
+                      <Code className="w-5 h-5 text-[#1053D4]" />
+                      <span>HTML/CSS, Mermaid & Docs</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Format JS, TS, JSON, HTML, CSS & SQL (35+ syntax languages) plus a dual-pane GFM Markdown editor with live metrics.
+                      Sandboxed responsive HTML/CSS Live Preview, Flowchart/Sequence/ER Mermaid Diagrams, Beautifier, and GFM Markdown.
                     </p>
                   </div>
 
                   <div className="space-y-1.5 bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-orange-100 hover:border-[#ff6b00] transition-colors shadow-2xs">
                     <div className="flex items-center gap-2.5 text-sm font-bold text-[#111c2d]">
                       <Wrench className="w-5 h-5 text-[#1053D4]" />
-                      <span>13-Tool Dev Toolbox + Extras</span>
+                      <span>16 Dev Utilities + Smart Paste</span>
                     </div>
                     <p className="text-xs text-[#424653] leading-relaxed">
-                      Smart Detect clipboard routing, Regex Lab, JWT, Gzip, Cron, Hash & SHA, UUID/ULID, plus a Destress Zone for breaks.
+                      .env Compare, cURL → Fetch/Axios/Python, JSON → TS/Zod & Mock Data, Ctrl+K Command Palette, and Destress Zone.
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-3 flex flex-wrap items-center gap-4">
+                <div className="pt-2 flex flex-wrap items-center gap-4">
                   <a
                     href="https://align.vaptechsol.com/"
                     target="_blank"

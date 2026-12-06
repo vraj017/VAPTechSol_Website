@@ -16,7 +16,8 @@ import {
 import { 
   WifiOff, ArrowRight, Mail, ExternalLink, Database, Sparkles, GitCompare, Lock, CheckCircle2,
   ShieldAlert, Command, Smartphone, FileText, Wrench, Coffee, Download, Share2, SlidersHorizontal,
-  Regex, KeyRound, Clock, Hash, Binary, ListFilter, Braces, Wand2, Gamepad2
+  Regex, KeyRound, Clock, Hash, Binary, ListFilter, Braces, Wand2, Gamepad2,
+  Palette, Image, Workflow, Code, Layers
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -24,7 +25,7 @@ interface ProductsPageProps {
   onNavigate: (page: PageRoute) => void;
 }
 
-type AlignSuiteFilter = 'all' | 'shell' | 'code' | 'sql' | 'beautifier' | 'markdown' | 'toolbox' | 'extras';
+type AlignSuiteFilter = 'all' | 'design' | 'creative' | 'diff' | 'beautifier' | 'toolbox' | 'craft';
 
 export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
   const [alignFilter, setAlignFilter] = useState<AlignSuiteFilter>('all');
@@ -35,9 +36,34 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
 
   const devToolboxItems = [
     {
-      name: 'Smart Detect',
-      desc: 'Inspects your clipboard and automatically opens & populates the matching tool (JSON, JWT, Cron, Unix Timestamp, URL, or Base64).',
-      badge: 'Auto-Route',
+      name: '.env & Config Compare',
+      desc: 'Diff .env.local vs. .env.production in a structured table showing Changed, Added, and Missing keys, with Secret Shield masking enabled by default.',
+      badge: 'New • Config',
+    },
+    {
+      name: 'cURL Converter & HTTP Ref',
+      desc: 'Paste any curl command (-X, -H, -d) and convert it to JS Fetch, Axios, or Python requests, plus a quick HTTP status code reference drawer.',
+      badge: 'New • API',
+    },
+    {
+      name: 'JSON → TS / Zod & Mock Data',
+      desc: 'Infer strict TypeScript interfaces and zod schemas from any JSON sample, or generate 5–50 realistic mock user records as JSON or CSV.',
+      badge: 'New • Schema',
+    },
+    {
+      name: 'UUID / ULID & Token Generator',
+      desc: 'Generate UUID v4, sortable ULIDs, or 32-char hex tokens with uppercase and hyphen toggles.',
+      badge: 'Identity',
+    },
+    {
+      name: 'Unix Timestamp Converter',
+      desc: 'Bidirectional Unix seconds/ms ↔ ISO 8601, UTC, local time, and relative time.',
+      badge: 'Time',
+    },
+    {
+      name: 'Cron Expression Parser',
+      desc: 'Explains 5-field cron schedules in plain English, inspects each field, and calculates upcoming execution timestamps.',
+      badge: 'Schedule',
     },
     {
       name: 'JSON Studio',
@@ -60,24 +86,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
       badge: 'Compress',
     },
     {
-      name: 'UUID & IDs',
-      desc: 'Generate bulk UUID v4, sortable ULIDs, or 128-bit Hex tokens with uppercase and hyphen toggles.',
-      badge: 'Identity',
-    },
-    {
-      name: 'Timestamp',
-      desc: 'Convert Unix seconds, milliseconds, or ISO date strings into Unix sec/ms, ISO 8601, UTC, local time, and relative time.',
-      badge: 'Time',
-    },
-    {
-      name: 'Cron Parser',
-      desc: 'Explain 5-field cron expressions in plain English, inspect each field, and preview the next 5 upcoming local run times.',
-      badge: 'Schedule',
-    },
-    {
-      name: 'Base64 & URL Encode',
-      desc: 'Bidirectional UTF-8 safe Base64 and URI component encoding and decoding.',
+      name: 'Base64 Encoder / Decoder',
+      desc: 'Bidirectional UTF-8 safe Base64 encoding and decoding entirely inside your browser.',
       badge: 'Encode',
+    },
+    {
+      name: 'URL Encode / Decode',
+      desc: 'Bidirectional URI component encoding and decoding for clean query strings and API payloads.',
+      badge: 'URI',
     },
     {
       name: 'Case Convert',
@@ -85,7 +101,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
       badge: 'Naming',
     },
     {
-      name: 'Hash & SHA',
+      name: 'SHA Hash Generator',
       desc: 'Generate SHA-256, SHA-512, and SHA-1 cryptographic digests locally via the Web Crypto API.',
       badge: 'Crypto',
     },
@@ -103,82 +119,72 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
 
   const alignSuites = [
     {
-      id: 'shell' as const,
-      badge: 'Privacy, Architecture & PWA',
-      title: '100% Client-Side Offline PWA & Navigation',
-      icon: Lock,
-      accent: 'emerald',
+      id: 'design' as const,
+      badge: '5 Design Studio Tools',
+      title: 'Design Studio for UI/UX & Frontend',
+      icon: Palette,
+      accent: 'orange',
       highlights: [
-        { label: '100% Client-Side & Offline PWA', detail: 'All diffing, formatting, hashing, and compression run locally in your browser—no code ever hits a server. Install as a standalone desktop or mobile app via the Install button and work completely offline.' },
-        { label: 'Premium White & Dark Mode', detail: 'Starts in Premium White by default and lets you switch cleanly to Dark Mode anytime from the sidebar or mobile header.' },
-        { label: 'Command Palette (Ctrl+K / ⌘K)', detail: 'Jump directly to any workspace, Dev Toolbox sub-tool, or theme toggle from anywhere using your keyboard.' },
-        { label: 'Responsive Mobile Workspace', detail: 'Automatically adapts to touch-friendly line-numbered editors and a hunk-based diff viewer on mobile phones.' },
-        { label: 'Live Site Visitor Counter', detail: 'Tracks and displays total site visits directly in the bottom status bar and mobile drawer.' },
+        { label: 'Colors & WCAG Contrast', detail: 'Generates an 11-step (50–950) Tailwind shade ramp from any Hex color, checks real-time WCAG 2.1 AA/AAA contrast ratios, and exports CSS :root, Tailwind @theme, or JSON design tokens.' },
+        { label: 'Shadows & Glassmorphism Lab', detail: 'Interactive sliders for multi-layer box-shadow elevation, corner radius, backdrop-blur, and surface opacity over Light, Mesh, and Dark backgrounds, with one-click CSS copy.' },
+        { label: 'CSS Gradient Studio', detail: 'Multi-stop Linear, Radial, and Conic gradient builder with angle control, curated presets, and CSS + Tailwind arbitrary class export.' },
+        { label: 'SVG Optimizer & React JSX', detail: 'Paste or upload .svg files for live Light/Dark/Checkerboard preview, metadata cleanup with byte-savings %, and instant React JSX (className, camelCase attributes) + CSS Data URI conversion.' },
+        { label: 'Layout & Fluid Typography', detail: 'Visual Flexbox & CSS Grid playground (columns, alignment, gap) plus a responsive clamp() typography calculator and px ↔ rem reference table.' },
       ],
     },
     {
-      id: 'code' as const,
-      badge: '30+ Languages',
-      title: 'Code Compare & Change Inspector',
+      id: 'creative' as const,
+      badge: 'Visual & Live Preview Studios',
+      title: 'Visual Diff, HTML/CSS Preview & Mermaid',
+      icon: Image,
+      accent: 'blue',
+      highlights: [
+        { label: 'HTML / CSS Live Preview', detail: 'Dual HTML Markup and CSS Stylesheet Monaco editors paired with a sandboxed Live Browser Preview iframe.' },
+        { label: 'Responsive Viewports & Presets', detail: 'Desktop / Tablet (768px) / Mobile (375px) viewport toggles, Light/Subtle/Dark canvas backdrops, built-in UI presets (Feature Card, Pricing Grid, Bento Layout), js-beautify formatting, and full .html download/copy.' },
+        { label: 'Visual / Image Screenshot Diff', detail: 'Drag & drop UI design mockups vs. live build screenshots (PNG, JPG, WebP, SVG) with zero server uploads.' },
+        { label: '4 Local HTML5 Canvas Diff Modes', detail: 'Compare images via Split Slider, Side-by-Side, Onion Skin Blend, and Pixel Diff Highlight—calculating % pixel match and highlighting deltas in orange.' },
+        { label: 'Mermaid Diagram Studio', detail: 'Lazy-loaded code-to-diagram workspace supporting Flowcharts, Sequence Diagrams, ER Schemas, and State Machines, synced with Light/Dark theme and 1-click .svg export.' },
+      ],
+    },
+    {
+      id: 'diff' as const,
+      badge: 'Code & SQL Diff Suites',
+      title: 'Code Compare (30+ Langs) & SQL Compare',
       icon: GitCompare,
       accent: 'orange',
       highlights: [
-        { label: 'Monaco Diff Editor (Split / Unified)', detail: 'Edit either side live with syntax highlighting, or toggle between side-by-side and inline unified diff views.' },
-        { label: 'Drag-and-Drop & Upload', detail: 'Drop any file onto the Left (Original) or Right (Modified) half—or click Upload—to load it and auto-detect the language.' },
-        { label: 'Noise-Free Diff Options', detail: 'Toggle Ignore Whitespace, Ignore Case, and Word Wrap to eliminate noisy formatting diffs.' },
-        { label: 'Semantic JSON Key-Sort', detail: 'Click Sort JSON to recursively sort object keys alphabetically and format both sides before comparing API payloads.' },
-        { label: 'Hunk Navigation & Line-by-Line Merge', detail: 'Step through changes with < / > (or F7 / Shift+F7), and click ← or → to merge the active change between Original and Modified.' },
-        { label: 'Change Inspector', detail: 'Detailed breakdown showing similarity %, additions/deletions/modifications, a Semantic Summary, token-level word diffs, and hunk search/filtering with one-click Locate.' },
-        { label: 'Secret Shield', detail: 'Automatically detects and masks pasted or uploaded API keys, tokens, and credentials—with an option to review or unmask inside the Shield modal.' },
-        { label: 'Sharing & Multi-Format Exports', detail: 'Generate compressed URL hash Share links, Copy PR Notes (GitHub/GitLab Markdown changelog), download interactive HTML Diff Reports, or export standard unified .patch files.' },
-      ],
-    },
-    {
-      id: 'sql' as const,
-      badge: '5 SQL Dialects',
-      title: 'SQL Compare & Dialect Normalizer',
-      icon: Database,
-      accent: 'blue',
-      highlights: [
-        { label: '5 Dialect Support', detail: 'Switch seamlessly between Standard SQL, MySQL, PostgreSQL, Oracle PL/SQL, and Transact-SQL (T-SQL).' },
-        { label: 'Pre-Compare Cleanup', detail: 'Toggle Strip Comments (-- and /* ... */) and Ignore Whitespace, or click Format to normalize both queries in place.' },
-        { label: 'Format Rules Drawer', detail: 'Configure keyword, function, and data-type casing (UPPERCASE / lowercase / Preserve), boolean operator placement (AND/OR before or after line break), and expression wrap width.' },
-        { label: 'Full Diff & Protection Suite', detail: 'Includes Split/Unified view, Change Inspector, Secret Shield for connection strings & passwords, Share links, Copy PR Notes, HTML SQL Report, and .patch export.' },
+        { label: 'Monaco Code Diff + Drag & Drop', detail: 'Split or Unified views across 30+ languages. Drop files directly onto Original or Modified panels, toggle Ignore Whitespace/Case/Word Wrap, or run Sort JSON Keys semantic normalization.' },
+        { label: '1-Click Hunk Merge & Inspector', detail: 'Step through hunks (< / >, F7 / Shift+F7), merge changes line-by-line (← / →) from the compact navigator, and inspect similarity %, semantic summaries, token diffs, and hunk search.' },
+        { label: 'Secret Shield & Exports', detail: 'Auto-masks pasted/uploaded API keys and credentials with review/unmask controls. Share compressed URL hash links, Copy PR Notes, download HTML Diff Reports, or export .patch files.' },
+        { label: 'SQL Compare (5 Dialects)', detail: 'Compare Standard SQL, MySQL, PostgreSQL, Oracle PL/SQL, and T-SQL. Strip comments (-- and /* ... */), ignore whitespace, format in place, and configure keyword/function/data-type casing and AND/OR breaks in the Format Rules Drawer.' },
       ],
     },
     {
       id: 'beautifier' as const,
-      badge: '35+ Languages Syntax',
-      title: 'Multi-Language Beautifier',
+      badge: 'Formatting & Docs',
+      title: 'Multi-Language Beautifier & Markdown Studio',
       icon: Sparkles,
-      accent: 'orange',
-      highlights: [
-        { label: 'Multi-Language Formatting', detail: 'Format JavaScript, TypeScript, JSON, HTML, CSS, and SQL—plus syntax-highlighted editing across 35+ languages.' },
-        { label: 'Customizable Formatting Rules', detail: 'Configure indentation (2, 4, 8 spaces or Tabs), line wrap (80, 100, 120, or No Wrap), Auto-Format on change, and Redgate-style SQL Rules when SQL is selected.' },
-        { label: 'Resizable Split Panes', detail: 'Drag the center divider to resize Raw Input vs. Beautified Output, load quick JS/SQL/HTML scramble samples, and Copy or Download the formatted file.' },
-      ],
-    },
-    {
-      id: 'markdown' as const,
-      badge: 'GFM + Auto-Save',
-      title: 'Markdown Studio',
-      icon: FileText,
       accent: 'blue',
       highlights: [
-        { label: 'Dual-Pane Editor', detail: 'Switch between Split, Editor, and Preview modes with full GitHub Flavored Markdown (tables, task checkboxes, blockquotes, fenced code blocks).' },
-        { label: 'Live Metrics & Auto-Save', detail: 'Tracks words, lines, and estimated reading time in real time while automatically persisting your draft in localStorage.' },
-        { label: 'Instant Exports', detail: 'Copy Markdown, Copy HTML, or download .md and styled .html documents in a single click.' },
+        { label: 'Multi-Language Beautifier', detail: 'Format JS, TS, JSON, HTML, CSS, and SQL—plus syntax-highlighted editing across 35+ languages.' },
+        { label: 'Customizable Rules & Split Panes', detail: 'Set indentation (2, 4, 8 spaces or Tabs), line wrap (80, 100, 120, No Wrap), Auto-Format, Redgate-style SQL Rules, resizable split panes, scramble samples, and Copy/Download.' },
+        { label: 'Markdown Studio (GFM)', detail: 'Dual-pane Split, Editor, and Preview modes supporting tables, task checkboxes, blockquotes, and fenced code blocks.' },
+        { label: 'Live Metrics & Auto-Save', detail: 'Tracks words, lines, and reading time in real time, persists drafts locally in localStorage, and exports Copy MD, Copy HTML, .md, and styled .html documents.' },
       ],
     },
     {
-      id: 'extras' as const,
-      badge: 'Break & Feedback',
-      title: 'Destress Zone & Feature Request',
-      icon: Coffee,
-      accent: 'orange',
+      id: 'craft' as const,
+      badge: 'UI/UX Craft, PWA & Extras',
+      title: 'Offline PWA, Visual Craft & Destress Zone',
+      icon: Lock,
+      accent: 'emerald',
       highlights: [
-        { label: 'Destress Zone Mini-Games', detail: 'Take a quick break with an Excuse Generator (Panic! button), Legacy Bug Battler mini-RPG, Productivity LOC Clicker, Bubble Wrap (with Web Audio pop sound), Code Incinerator, and Virtual Coffee Lounge.' },
-        { label: 'Direct Feature Request', detail: 'Submit feature ideas, enhancements, or bug reports directly to info@vaptechsol.com via your mail client, Gmail web, or Copy Draft—with optional browser & version diagnostics attached.' },
+        { label: '100% Client-Side Offline PWA', detail: 'All diffing, image canvas comparison, formatting, hashing, and compression run locally with zero server uploads. Installable on desktop and mobile for offline use.' },
+        { label: 'Premium White UI + Dark Mode', detail: 'High-contrast crisp light default theme with unified single-row toolbars, sleek editor headers, and instant Dark Mode switching.' },
+        { label: 'Phosphor Duotone + Motion Craft', detail: 'Duotone active/accent icons wrapped in spring micro-animations across copy checks, theme toggles, shields, downloads, swaps, and search.' },
+        { label: 'Collapsible Grids & Ctrl+K Palette', detail: 'Dedicated collapsible Design Studio (5) and Dev Utilities (16) 2-column sidebar grids on desktop & mobile drawer, plus Command Palette (Ctrl+K / ⌘K) to jump to any tool, inspector, or theme.' },
+        { label: 'Responsive Mobile & Live Status Footer', detail: 'Touch-friendly line-numbered mobile editors, hunk diff viewer, live site visit telemetry, version badge (v1.1.47), quick feedback trigger, and Made with ❤️ by VAPTechSol.' },
+        { label: 'Destress Zone & Feature Request', detail: 'Take a break with Excuse Generator (Panic!), Legacy Bug Battler RPG, LOC Clicker, Web Audio Bubble Wrap, Code Incinerator, Virtual Coffee Lounge, or send Feature Requests to info@vaptechsol.com.' },
       ],
     },
   ];
@@ -327,56 +333,76 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff6b00] bg-orange-50 px-3.5 py-1.5 rounded-full border border-orange-200">
                 <AnimatedTerminalIcon size={16} />
-                <span>Featured Flagship Product • Offline Developer Suite</span>
+                <span>Featured Flagship Product • Offline Developer & Design Suite</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111c2d] tracking-tight">
-                Align: All-in-One Code Compare, Beautifier & Dev Toolbox
+                Align: 8+ Workspaces, 5 Design Tools & 16 Dev Utilities
               </h2>
 
               <p className="text-base text-[#424653] leading-relaxed">
-                A 100% client-side, installable offline PWA developer suite uniting Monaco code diffing across 30+ languages, dialect-aware SQL comparison, multi-language beautification, a GFM Markdown Studio, Secret Shield masking, and a 13-tool Dev Toolbox—with zero server transmissions.
+                A 100% client-side, offline-ready PWA crafted with Premium White & Dark themes, Phosphor Duotone motion icons, and built-in Secret Shield—uniting Code Compare, Visual Screenshot Diff, SQL Compare, Beautifier, Markdown Studio, HTML/CSS Live Preview, Mermaid Diagrams, Design Studio, and 16 Dev Utilities with zero server uploads.
               </p>
+
+              {/* Headline Stats Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="bg-[#f8faff] border border-[#d0daf2] rounded-xl p-3 text-center">
+                  <div className="text-xl font-extrabold text-[#1053D4]">8+</div>
+                  <div className="text-[11px] font-semibold text-[#424653]">Workspaces & Studios</div>
+                </div>
+                <div className="bg-[#fff9f5] border border-orange-200 rounded-xl p-3 text-center">
+                  <div className="text-xl font-extrabold text-[#ff6b00]">5</div>
+                  <div className="text-[11px] font-semibold text-[#424653]">Design Studio Tools</div>
+                </div>
+                <div className="bg-[#f8faff] border border-[#d0daf2] rounded-xl p-3 text-center">
+                  <div className="text-xl font-extrabold text-[#1053D4]">16</div>
+                  <div className="text-[11px] font-semibold text-[#424653]">Quick Dev Utilities</div>
+                </div>
+                <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-center">
+                  <div className="text-xl font-extrabold text-emerald-700">100%</div>
+                  <div className="text-[11px] font-semibold text-emerald-800">Client-Side PWA</div>
+                </div>
+              </div>
 
               {/* 4 Headline Feature Points (2x2 grid) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div className="bg-[#fff9f5] p-4 rounded-2xl border border-orange-100 space-y-1.5 hover:border-[#ff6b00] transition-colors">
                   <div className="flex items-center gap-2.5 font-bold text-sm text-[#111c2d]">
                     <GitCompare className="w-5 h-5 text-[#ff6b00]" />
-                    <span>Code & SQL Compare</span>
+                    <span>Code, Visual & SQL Diff</span>
                   </div>
                   <p className="text-xs text-[#424653] leading-relaxed">
-                    Split/Unified Monaco diffing, 5 SQL dialects, JSON Key-Sort, line merge, Change Inspector, and .patch / HTML exports.
+                    Drag & drop 30+ languages, HTML5 Canvas Screenshot Pixel Diff, 5 SQL dialects, 1-click hunk merge, and Secret Shield.
                   </p>
                 </div>
 
                 <div className="bg-[#fff9f5] p-4 rounded-2xl border border-orange-100 space-y-1.5 hover:border-[#ff6b00] transition-colors">
                   <div className="flex items-center gap-2.5 font-bold text-sm text-[#111c2d]">
-                    <ShieldAlert className="w-5 h-5 text-emerald-600" />
-                    <span>Secret Shield & Privacy</span>
+                    <Palette className="w-5 h-5 text-[#ff6b00]" />
+                    <span>5-Tool Design Studio</span>
                   </div>
                   <p className="text-xs text-[#424653] leading-relaxed">
-                    Auto-masks pasted or uploaded API keys, tokens, and connection strings. 100% local execution, installable offline PWA.
+                    11-step Tailwind Colors & WCAG, Glassmorphism Lab, Gradients, SVG → React JSX, and Flexbox/Grid + clamp() calculator.
                   </p>
                 </div>
 
                 <div className="bg-[#fff9f5] p-4 rounded-2xl border border-orange-100 space-y-1.5 hover:border-[#ff6b00] transition-colors">
                   <div className="flex items-center gap-2.5 font-bold text-sm text-[#111c2d]">
-                    <Sparkles className="w-5 h-5 text-[#ff6b00]" />
-                    <span>Beautifier & Markdown</span>
+                    <Code className="w-5 h-5 text-[#1053D4]" />
+                    <span>HTML/CSS, Mermaid & Docs</span>
                   </div>
                   <p className="text-xs text-[#424653] leading-relaxed">
-                    Format JS, TS, JSON, HTML, CSS & SQL (35+ syntax languages) alongside a dual-pane GFM Markdown Studio with live metrics.
+                    Sandboxed responsive HTML/CSS preview, Flowchart/Sequence/ER Mermaid studio, Beautifier, and GFM Markdown Studio.
                   </p>
                 </div>
 
                 <div className="bg-[#fff9f5] p-4 rounded-2xl border border-orange-100 space-y-1.5 hover:border-[#ff6b00] transition-colors">
                   <div className="flex items-center gap-2.5 font-bold text-sm text-[#111c2d]">
                     <Wrench className="w-5 h-5 text-[#1053D4]" />
-                    <span>13-Tool Dev Toolbox + Ctrl+K</span>
+                    <span>16 Dev Utilities + Smart Paste</span>
                   </div>
                   <p className="text-xs text-[#424653] leading-relaxed">
-                    Smart clipboard auto-detection, Regex Lab, JWT Inspector, Gzip, Cron, Hash & SHA, UUID/ULID, plus Command Palette navigation.
+                    .env Compare, cURL → Fetch/Axios/Python, JSON → TS/Zod & Mock Data, Regex Lab, JWT, Gzip, Ctrl+K, and 2-col sidebar grids.
                   </p>
                 </div>
               </div>
@@ -430,14 +456,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
               {/* Suite Filter Pills */}
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { id: 'all', label: 'All Suites' },
-                  { id: 'shell', label: 'Privacy & PWA' },
-                  { id: 'code', label: 'Code Compare' },
-                  { id: 'sql', label: 'SQL Compare' },
-                  { id: 'beautifier', label: 'Beautifier' },
-                  { id: 'markdown', label: 'Markdown Studio' },
-                  { id: 'toolbox', label: 'Dev Toolbox (13)' },
-                  { id: 'extras', label: 'Destress & Feedback' },
+                  { id: 'all', label: 'All Workspaces' },
+                  { id: 'design', label: 'Design Studio (5)' },
+                  { id: 'creative', label: 'Visual, HTML & Mermaid' },
+                  { id: 'diff', label: 'Code & SQL Diff' },
+                  { id: 'beautifier', label: 'Beautifier & Markdown' },
+                  { id: 'toolbox', label: '16 Dev Utilities' },
+                  { id: 'craft', label: 'UI Craft, PWA & Extras' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -517,7 +542,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
               </div>
             )}
 
-            {/* Dev Toolbox 13-Utility Showcase */}
+            {/* Dev Toolbox 16-Utility + Smart Paste Showcase */}
             {showToolbox && (
               <div className="rounded-2xl border border-[#d0daf2] bg-gradient-to-br from-[#f6f9ff] via-white to-[#fff9f5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -527,31 +552,49 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                     </div>
                     <div>
                       <h4 className="text-lg sm:text-xl font-extrabold text-[#111c2d]">
-                        Dev Toolbox: 13 Instant Offline Developer Utilities
+                        Dev Toolbox: 16 Instant Offline Utilities + Smart Clipboard Auto-Detect
                       </h4>
                       <p className="text-xs text-[#424653]">
-                        Zero network requests—powered locally by Web Crypto API, browser-native Compression Streams, and Smart Detect clipboard routing.
+                        Collapsible 2-column sidebar grid with one-click Smart Clipboard Auto-Detect (JWT, JSON, Cron, Timestamps, curl, .env, URL, Base64) and zero network requests.
                       </p>
                     </div>
                   </div>
                   <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#1053D4]/10 text-[#1053D4] border border-[#1053D4]/20">
-                    13 OFFLINE UTILITIES
+                    16 UTILITIES + SMART DETECT
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {/* Smart Clipboard Auto-Detect Highlight Banner */}
+                <div className="bg-white rounded-xl p-4 border border-orange-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#ff6b00] flex items-center justify-center shrink-0 mt-0.5">
+                      <Sparkles className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-sm text-[#111c2d]">Smart Clipboard Auto-Detect</div>
+                      <p className="text-xs text-[#424653]">
+                        One-click clipboard analysis automatically detects JWTs, JSON, Cron expressions, Timestamps, curl commands, .env blocks, URLs, or Base64 and opens the right utility pre-populated.
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-orange-50 text-[#ff6b00] border border-orange-200 shrink-0 self-start sm:self-center">
+                    AUTO-ROUTE
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                   {devToolboxItems.map((tool) => (
                     <div
                       key={tool.name}
                       className="bg-white rounded-xl p-4 border border-[#e2e8f5] hover:border-[#1053D4] transition-colors space-y-1.5 shadow-2xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm text-[#111c2d]">{tool.name}</span>
-                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#f0f4ff] text-[#1053D4]">
+                        <span className="font-bold text-xs sm:text-sm text-[#111c2d]">{tool.name}</span>
+                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#f0f4ff] text-[#1053D4] shrink-0">
                           {tool.badge}
                         </span>
                       </div>
-                      <p className="text-xs text-[#424653] leading-relaxed">
+                      <p className="text-[11.5px] text-[#424653] leading-relaxed">
                         {tool.desc}
                       </p>
                     </div>

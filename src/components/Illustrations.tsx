@@ -5,7 +5,8 @@ import {
   Server, Cpu, Layers, GitBranch, ArrowRight,
   Lock, Globe, TrendingUp, FileDiff, Sparkles,
   Moon, Sun, Copy, Check, ExternalLink, GitCompare, Play,
-  ShieldAlert, Command, FileText, Wrench, Download, EyeOff
+  ShieldAlert, Command, FileText, Wrench, Download, EyeOff,
+  Palette, Image, Workflow, Monitor, Tablet, Eye
 } from 'lucide-react';
 import { 
   AnimatedTerminalIcon, 
@@ -468,14 +469,18 @@ export const RideSyncPhonePreview: React.FC<{ interactive?: boolean }> = ({ inte
 
 // Interactive Align Web Studio Preview
 export const AlignEditorPreview: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'diff' | 'sql' | 'beautify' | 'markdown' | 'toolbox'>('diff');
+  const [activeTab, setActiveTab] = useState<'diff' | 'visual' | 'design' | 'htmlcss' | 'mermaid' | 'sql' | 'beautify' | 'markdown' | 'toolbox'>('diff');
   const [isDark, setIsDark] = useState(false); // Starts in Premium White by default
   const [isSplit, setIsSplit] = useState(true);
   const [formatted, setFormatted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shieldMasked, setShieldMasked] = useState(true);
+  const [visualMode, setVisualMode] = useState<'slider' | 'side' | 'onion' | 'pixel'>('pixel');
+  const [designTool, setDesignTool] = useState<'colors' | 'glass' | 'gradient' | 'svg' | 'layout'>('colors');
+  const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [diagramType, setDiagramType] = useState<'flow' | 'sequence' | 'er'>('flow');
   const [sqlDialect, setSqlDialect] = useState<'PostgreSQL' | 'T-SQL' | 'MySQL' | 'Oracle'>('PostgreSQL');
-  const [activeTool, setActiveTool] = useState<'jwt' | 'regex' | 'cron' | 'hash'>('jwt');
+  const [activeTool, setActiveTool] = useState<'env' | 'curl' | 'zod' | 'jwt'>('env');
 
   const handleCopy = () => {
     setCopied(true);
@@ -488,15 +493,19 @@ export const AlignEditorPreview: React.FC = () => {
   };
 
   const tabItems = [
-    { id: 'diff', label: 'Code Compare', icon: GitCompare },
-    { id: 'sql', label: 'SQL Compare', icon: Database },
-    { id: 'beautify', label: 'Beautifier', icon: Sparkles },
+    { id: 'diff', label: 'Code Diff', icon: GitCompare },
+    { id: 'visual', label: 'Visual Diff', icon: Image },
+    { id: 'design', label: 'Design Studio', icon: Palette },
+    { id: 'htmlcss', label: 'HTML / CSS', icon: Code },
+    { id: 'mermaid', label: 'Mermaid', icon: Workflow },
+    { id: 'sql', label: 'SQL', icon: Database },
+    { id: 'beautify', label: 'Beautify', icon: Sparkles },
     { id: 'markdown', label: 'Markdown', icon: FileText },
-    { id: 'toolbox', label: 'Dev Toolbox', icon: Wrench },
+    { id: 'toolbox', label: '16 Dev Tools', icon: Wrench },
   ] as const;
 
   return (
-    <div className={`relative w-full max-w-[580px] mx-auto rounded-2xl border transition-all duration-300 shadow-2xl overflow-hidden font-sans text-xs ${
+    <div className={`relative w-full max-w-[600px] mx-auto rounded-2xl border transition-all duration-300 shadow-2xl overflow-hidden font-sans text-xs ${
       isDark 
         ? 'bg-[#0f1117] border-[#2d3348] text-slate-200' 
         : 'bg-[#ffffff] border-[#d0daf2] text-slate-800'
@@ -537,7 +546,7 @@ export const AlignEditorPreview: React.FC = () => {
         <div className="flex items-center gap-1.5">
           <span className={`hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono border ${
             isDark ? 'bg-[#1b2030] border-[#2e364f] text-slate-300' : 'bg-white border-[#d8e0f0] text-slate-500'
-          }`} title="Command Palette">
+          }`} title="Command Palette (Ctrl+K / ⌘K)">
             <Command className="w-2.5 h-2.5" />
             <span>K</span>
           </span>
@@ -568,8 +577,8 @@ export const AlignEditorPreview: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Primary Navigation Tabs */}
-      <div className={`px-3 py-2 flex items-center gap-1 border-b overflow-x-auto ${
+      {/* 2. Primary Workspace Tabs (8+ Workspaces & Studios) */}
+      <div className={`px-2.5 py-2 flex flex-wrap items-center gap-1 border-b ${
         isDark ? 'bg-[#121622] border-[#222839]' : 'bg-[#f8faff] border-[#e7edf7]'
       }`}>
         {tabItems.map((tab) => {
@@ -579,7 +588,7 @@ export const AlignEditorPreview: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`cursor-pointer whitespace-nowrap px-2.5 py-1.5 rounded-lg font-mono text-[10px] sm:text-[11px] font-bold flex items-center gap-1.5 transition-all ${
+              className={`cursor-pointer whitespace-nowrap px-2 py-1 rounded-lg font-mono text-[10px] font-bold flex items-center gap-1 transition-all ${
                 active
                   ? 'bg-[#ff6b00] text-white shadow-xs'
                   : isDark 
@@ -622,9 +631,116 @@ export const AlignEditorPreview: React.FC = () => {
               </button>
             </div>
             <div className="flex items-center gap-1.5 text-[10px]">
-              <span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-[#1053D4] font-bold">94% Match</span>
-              <span className="hidden sm:inline text-slate-400">.patch · PR Notes</span>
+              <span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-[#1053D4] font-bold">← / → Merge</span>
+              <span className="hidden sm:inline text-slate-400">PR Notes · .patch</span>
             </div>
+          </>
+        )}
+
+        {activeTab === 'visual' && (
+          <>
+            <div className="flex flex-wrap items-center gap-1">
+              {([
+                { id: 'slider', label: 'Split Slider' },
+                { id: 'side', label: 'Side-by-Side' },
+                { id: 'onion', label: 'Onion Skin' },
+                { id: 'pixel', label: 'Pixel Diff' },
+              ] as const).map(m => (
+                <button
+                  key={m.id}
+                  onClick={() => setVisualMode(m.id)}
+                  className={`cursor-pointer px-2 py-0.5 rounded font-bold transition-all ${
+                    visualMode === m.id
+                      ? 'bg-[#ff6b00] text-white'
+                      : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-emerald-600 font-bold">HTML5 Canvas • 98.4% Match</span>
+          </>
+        )}
+
+        {activeTab === 'design' && (
+          <>
+            <div className="flex flex-wrap items-center gap-1">
+              {([
+                { id: 'colors', label: 'Colors' },
+                { id: 'glass', label: 'Glass' },
+                { id: 'gradient', label: 'Gradients' },
+                { id: 'svg', label: 'SVG→JSX' },
+                { id: 'layout', label: 'Layout' },
+              ] as const).map(t => (
+                <button
+                  key={t.id}
+                  onClick={() => setDesignTool(t.id)}
+                  className={`cursor-pointer px-2 py-0.5 rounded font-bold transition-all ${
+                    designTool === t.id
+                      ? 'bg-[#1053D4] text-white'
+                      : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-emerald-600 font-semibold">5 Design Tools</span>
+          </>
+        )}
+
+        {activeTab === 'htmlcss' && (
+          <>
+            <div className="flex items-center gap-1">
+              {([
+                { id: 'desktop', label: 'Desktop', icon: Monitor },
+                { id: 'tablet', label: '768px', icon: Tablet },
+                { id: 'mobile', label: '375px', icon: Smartphone },
+              ] as const).map(v => {
+                const VIcon = v.icon;
+                return (
+                  <button
+                    key={v.id}
+                    onClick={() => setViewport(v.id)}
+                    className={`cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded font-bold transition-all ${
+                      viewport === v.id
+                        ? 'bg-[#1053D4] text-white'
+                        : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <VIcon className="w-3 h-3" />
+                    <span>{v.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className="text-[#ff6b00] font-semibold">Sandboxed Live Iframe</span>
+          </>
+        )}
+
+        {activeTab === 'mermaid' && (
+          <>
+            <div className="flex items-center gap-1">
+              {([
+                { id: 'flow', label: 'Flowchart' },
+                { id: 'sequence', label: 'Sequence' },
+                { id: 'er', label: 'ER Schema' },
+              ] as const).map(d => (
+                <button
+                  key={d.id}
+                  onClick={() => setDiagramType(d.id)}
+                  className={`cursor-pointer px-2 py-0.5 rounded font-bold transition-all ${
+                    diagramType === d.id
+                      ? 'bg-[#1053D4] text-white'
+                      : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-emerald-600 font-semibold">1-Click .svg Export</span>
           </>
         )}
 
@@ -653,7 +769,7 @@ export const AlignEditorPreview: React.FC = () => {
           <>
             <div className="flex items-center gap-2">
               <span className="font-semibold">JS / TS / JSON / HTML / CSS / SQL</span>
-              <span className="hidden sm:inline text-slate-400">2 spaces · Wrap 100</span>
+              <span className="hidden sm:inline text-slate-400">35+ syntax languages</span>
             </div>
             <button
               onClick={handleFormat}
@@ -676,26 +792,25 @@ export const AlignEditorPreview: React.FC = () => {
           <>
             <span className="inline-flex items-center gap-1 font-bold text-[#ff6b00]">
               <Sparkles className="w-3 h-3" />
-              <span>Smart Detect Clipboard + 13 Offline Tools</span>
+              <span>Smart Paste Auto-Detect + 16 Offline Tools</span>
             </span>
-            <span className="text-emerald-600 font-semibold">Web Crypto API</span>
+            <span className="text-emerald-600 font-semibold">Zero Server Upload</span>
           </>
         )}
       </div>
 
       {/* 4. Interactive Code / Workspace Canvas */}
-      <div className="p-3 sm:p-4 min-h-[290px] flex flex-col justify-between font-mono text-[11px] sm:text-xs">
+      <div className="p-3 sm:p-4 min-h-[275px] flex flex-col justify-between font-mono text-[11px] sm:text-xs">
         {/* TAB 1: CODE COMPARE / DIFF VIEW */}
         {activeTab === 'diff' && (
           <div className="space-y-2.5">
             {isSplit ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {/* Original side */}
                 <div className={`p-2.5 rounded-xl border ${
                   isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
                 }`}>
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
-                    <span>Original (Left)</span>
+                    <span>Original (Drag & Drop)</span>
                     <span className="text-rose-500 font-mono">- legacy</span>
                   </div>
                   <div className="space-y-1 overflow-x-auto leading-relaxed">
@@ -710,12 +825,11 @@ export const AlignEditorPreview: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Modified side */}
                 <div className={`p-2.5 rounded-xl border ${
                   isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
                 }`}>
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
-                    <span>Modified (Right)</span>
+                    <span>Modified (Drag & Drop)</span>
                     <span className="text-emerald-600 font-mono">+ merged</span>
                   </div>
                   <div className="space-y-1 overflow-x-auto leading-relaxed">
@@ -731,7 +845,6 @@ export const AlignEditorPreview: React.FC = () => {
                 </div>
               </div>
             ) : (
-              /* Inline Unified View */
               <div className={`p-3 rounded-xl border overflow-x-auto space-y-1 leading-relaxed ${
                 isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
               }`}>
@@ -742,27 +855,181 @@ export const AlignEditorPreview: React.FC = () => {
                 <div className={`px-1.5 py-0.5 rounded border-l-2 border-emerald-500 ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-800'}`}>
                   2+   key: process.env.API_KEY,
                 </div>
-                <div className={`px-1.5 py-0.5 rounded border-l-2 border-rose-500 ${isDark ? 'bg-rose-500/15 text-rose-300' : 'bg-rose-50 text-rose-700'}`}>
-                  3-   mode: "v1"
-                </div>
-                <div className={`px-1.5 py-0.5 rounded border-l-2 border-emerald-500 ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-800'}`}>
-                  3+   mode: "v2-sorted"
-                </div>
                 <div>4  &#125;;</div>
               </div>
             )}
 
-            {/* Semantic summary & Hunk bar */}
             <div className={`px-3 py-2 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-[10px] ${
               isDark ? 'bg-[#121622] border-[#222839]' : 'bg-[#f4f7fc] border-[#e2e8f5]'
             }`}>
-              <span className="font-semibold">Change Inspector: 1 hunk · Hunk Merge (← / →) · JSON Key-Sort</span>
+              <span className="font-semibold">Sort JSON Keys · 1-Click Hunk Merge (← / →) · Change Inspector</span>
               <span className="text-[#1053D4] font-bold">30+ Languages</span>
             </div>
           </div>
         )}
 
-        {/* TAB 2: SQL COMPARE & NORMALIZATION */}
+        {/* TAB 2: VISUAL / IMAGE SCREENSHOT DIFF */}
+        {activeTab === 'visual' && (
+          <div className="space-y-2.5 font-sans">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className={`p-2.5 rounded-xl border ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+                <div className="text-[10px] font-mono font-bold text-slate-400 uppercase mb-2">Design Mockup (Figma)</div>
+                <div className="h-24 rounded-lg bg-gradient-to-br from-blue-500/15 to-indigo-500/15 border border-blue-300/40 p-2 flex flex-col justify-between">
+                  <div className="h-2.5 w-16 rounded bg-[#1053D4]/70" />
+                  <div className="h-6 w-full rounded bg-white/80 border border-slate-200" />
+                  <div className="h-3 w-20 rounded bg-[#1053D4]" />
+                </div>
+              </div>
+              <div className={`p-2.5 rounded-xl border relative ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+                <div className="text-[10px] font-mono font-bold text-[#ff6b00] uppercase mb-2 flex justify-between">
+                  <span>{visualMode === 'pixel' ? 'Pixel Diff Highlight' : 'Live Build Screenshot'}</span>
+                  <span>PNG/SVG</span>
+                </div>
+                <div className="h-24 rounded-lg bg-gradient-to-br from-blue-500/15 to-orange-500/15 border border-orange-300/50 p-2 flex flex-col justify-between relative overflow-hidden">
+                  <div className="h-2.5 w-16 rounded bg-[#1053D4]/70" />
+                  <div className="h-6 w-full rounded bg-white/80 border border-slate-200" />
+                  <div className={`h-3 w-24 rounded ${visualMode === 'pixel' ? 'bg-[#ff6b00] ring-2 ring-[#ff6b00]/40' : 'bg-[#1053D4]'}`} />
+                  {visualMode === 'onion' && (
+                    <div className="absolute inset-0 bg-[#1053D4]/15 pointer-events-none" />
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className={`px-3 py-1.5 rounded-xl border text-[10px] font-mono flex items-center justify-between ${
+              isDark ? 'bg-[#121622] border-[#222839]' : 'bg-[#f4f7fc] border-[#e2e8f5]'
+            }`}>
+              <span>Mode: <strong>{visualMode.toUpperCase()}</strong> • Computed locally on HTML5 Canvas</span>
+              <span className="text-[#ff6b00] font-bold">1.6% Delta Highlighted</span>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: DESIGN STUDIO (5 TOOLS) */}
+        {activeTab === 'design' && (
+          <div className="space-y-2.5">
+            {designTool === 'colors' && (
+              <div className={`p-3 rounded-xl border space-y-2.5 ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="font-bold">11-Step Tailwind Ramp (#1053D4)</span>
+                  <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">WCAG AAA 8.2:1</span>
+                </div>
+                <div className="grid grid-cols-11 gap-1 h-7">
+                  {['#eef4ff','#dbe6ff','#bed3ff','#92b6ff','#5f8eff','#3566ff','#1053d4','#0b42b0','#0f368d','#113173','#0a1e49'].map((hex, i) => (
+                    <div key={hex} className="rounded flex items-end justify-center pb-0.5 text-[7px] text-white/80 font-bold" style={{ backgroundColor: hex }}>
+                      {i === 0 ? '50' : i === 10 ? '950' : ''}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-[10px] text-slate-500">Export: CSS <span className="text-[#1053D4]">:root</span> · Tailwind <span className="text-[#ff6b00]">@theme</span> · JSON Tokens</div>
+              </div>
+            )}
+            {designTool === 'glass' && (
+              <div className="p-4 rounded-xl bg-gradient-to-br from-[#1053D4] via-[#4f46e5] to-[#ff6b00] flex items-center justify-center">
+                <div className="w-full max-w-[300px] p-3 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-xl">
+                  <div className="font-bold text-xs">Glassmorphism Surface</div>
+                  <div className="text-[10px] text-white/85 mt-1">blur(12px) · opacity 0.20 · multi-layer shadow</div>
+                </div>
+              </div>
+            )}
+            {designTool === 'gradient' && (
+              <div className={`p-3 rounded-xl border space-y-2 ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+                <div className="h-16 rounded-xl bg-gradient-to-r from-[#1053D4] via-[#6366f1] to-[#ff6b00] shadow-inner" />
+                <div className="text-[10px] text-slate-500">Linear / Radial / Conic • bg-[linear-gradient(135deg,#1053D4,#ff6b00)]</div>
+              </div>
+            )}
+            {designTool === 'svg' && (
+              <div className={`p-3 rounded-xl border space-y-1.5 ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="font-bold text-[#ff6b00]">SVG Optimizer → React JSX</span>
+                  <span className="text-emerald-600 font-bold">-42% Bytes Saved</span>
+                </div>
+                <div className="text-[10.5px] text-slate-500">
+                  &lt;svg className="w-5 h-5" strokeWidth=&#123;2&#125; strokeLinecap="round"&gt;...&lt;/svg&gt;
+                </div>
+              </div>
+            )}
+            {designTool === 'layout' && (
+              <div className={`p-3 rounded-xl border space-y-2 ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <div className="h-8 rounded bg-[#1053D4]/20 border border-[#1053D4]/40 flex items-center justify-center text-[10px] font-bold">col-1</div>
+                  <div className="h-8 rounded bg-[#1053D4]/20 border border-[#1053D4]/40 flex items-center justify-center text-[10px] font-bold">col-2</div>
+                  <div className="h-8 rounded bg-[#1053D4]/20 border border-[#1053D4]/40 flex items-center justify-center text-[10px] font-bold">col-3</div>
+                </div>
+                <div className="text-[10px] text-slate-500">font-size: clamp(1rem, 2.2vw, 1.75rem); • px ↔ rem table</div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 4: HTML / CSS LIVE PREVIEW */}
+        {activeTab === 'htmlcss' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className={`p-2.5 rounded-xl border ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+              <div className="text-[10px] font-bold text-slate-400 uppercase mb-1.5">HTML & CSS Editors</div>
+              <div className="text-[10.5px] space-y-0.5 text-slate-500">
+                <div>&lt;<span className="text-[#1053D4]">section</span> class="bento"&gt;</div>
+                <div className="pl-2">&lt;h3&gt;Feature Card&lt;/h3&gt;</div>
+                <div>&lt;/<span className="text-[#1053D4]">section</span>&gt;</div>
+                <div className="text-[#ff6b00] pt-1">.bento &#123; display: grid; &#125;</div>
+              </div>
+            </div>
+            <div className={`p-2.5 rounded-xl border font-sans flex flex-col items-center justify-center ${
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-slate-100 border-[#dce4f5]'
+            }`}>
+              <div className={`rounded-lg bg-white text-slate-900 border border-slate-200 p-2.5 shadow-sm transition-all ${
+                viewport === 'desktop' ? 'w-full' : viewport === 'tablet' ? 'w-3/4' : 'w-1/2'
+              }`}>
+                <div className="text-[10px] font-bold text-[#1053D4]">Feature Card Preset</div>
+                <div className="text-[9px] text-slate-500 mt-0.5">Viewport: {viewport}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: MERMAID DIAGRAM STUDIO */}
+        {activeTab === 'mermaid' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className={`p-2.5 rounded-xl border ${isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'}`}>
+              <div className="text-[10px] font-bold text-slate-400 uppercase mb-1.5">Mermaid Syntax</div>
+              <div className="text-[10.5px] space-y-0.5 text-slate-500">
+                {diagramType === 'flow' && (
+                  <>
+                    <div>graph TD</div>
+                    <div>A[Paste Code] --&gt; B&#123;Secret Shield&#125;</div>
+                    <div>B --&gt;|Masked| C[Local Diff]</div>
+                  </>
+                )}
+                {diagramType === 'sequence' && (
+                  <>
+                    <div>sequenceDiagram</div>
+                    <div>Browser-&gt;&gt;Worker: Format SQL</div>
+                    <div>Worker--&gt;&gt;Browser: AST Result</div>
+                  </>
+                )}
+                {diagramType === 'er' && (
+                  <>
+                    <div>erDiagram</div>
+                    <div>USERS ||--o&#123; ORDERS : places</div>
+                    <div>ORDERS ||--|| INVOICE : generates</div>
+                  </>
+                )}
+              </div>
+            </div>
+            <div className={`p-2.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 font-sans ${
+              isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-white border-[#dce4f5]'
+            }`}>
+              <div className="px-3 py-1 rounded-md bg-[#e8eeff] text-[#1053D4] text-[10px] font-bold border border-blue-200">
+                {diagramType === 'flow' ? 'Paste Code' : diagramType === 'sequence' ? 'Browser → Worker' : 'USERS Table'}
+              </div>
+              <div className="text-[10px] text-slate-400">↓</div>
+              <div className="px-3 py-1 rounded-md bg-orange-50 text-[#ff6b00] text-[10px] font-bold border border-orange-200">
+                {diagramType === 'flow' ? 'Local Diff (.svg)' : diagramType === 'sequence' ? 'AST Result (.svg)' : 'ORDERS Table'}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 6: SQL COMPARE & NORMALIZATION */}
         {activeTab === 'sql' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div className={`p-2.5 rounded-xl border ${
@@ -790,13 +1057,12 @@ export const AlignEditorPreview: React.FC = () => {
                 <div><span className="text-[#1053D4] font-bold">LEFT JOIN</span> orders o <span className="text-[#1053D4] font-bold">ON</span> u.id = o.uid</div>
                 <div><span className="text-[#1053D4] font-bold">WHERE</span> o.status = <span className="text-emerald-600">'paid'</span></div>
                 <div><span className="text-[#1053D4] font-bold">GROUP BY</span> u.id, u.name</div>
-                <div><span className="text-[#1053D4] font-bold">ORDER BY</span> o.id <span className="text-amber-600 font-bold">DESC</span>;</div>
               </div>
             </div>
           </div>
         )}
 
-        {/* TAB 3: BEAUTIFIER & FORMATTER */}
+        {/* TAB 7: BEAUTIFIER & FORMATTER */}
         {activeTab === 'beautify' && (
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-[10px]">
@@ -820,18 +1086,17 @@ export const AlignEditorPreview: React.FC = () => {
               )}
               <div className="space-y-1 font-mono text-[11px] leading-relaxed">
                 <div>&#123;</div>
-                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"product"</span>: <span className="text-emerald-600">"Align"</span>,</div>
-                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"mode"</span>: <span className="text-emerald-600">"100% Client-Side Offline PWA"</span>,</div>
-                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"beautifier"</span>: [<span className="text-amber-600">"JS"</span>, <span className="text-amber-600">"TS"</span>, <span className="text-amber-600">"JSON"</span>, <span className="text-amber-600">"HTML"</span>, <span className="text-amber-600">"CSS"</span>, <span className="text-amber-600">"SQL"</span>],</div>
-                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"syntaxLanguages"</span>: <span className="text-purple-500">"35+"</span>,</div>
-                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"privacy"</span>: <span className="text-emerald-600">"Zero Server Transmissions"</span></div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"product"</span>: <span className="text-emerald-600">"Align v1.1.47"</span>,</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"workspaces"</span>: <span className="text-purple-500">"8+"</span>,</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"designTools"</span>: <span className="text-purple-500">5</span>,</div>
+                <div className="pl-4"><span className="text-[#1053D4] font-semibold">"devUtilities"</span>: <span className="text-purple-500">16</span></div>
                 <div>&#125;</div>
               </div>
             </div>
           </div>
         )}
 
-        {/* TAB 4: MARKDOWN STUDIO */}
+        {/* TAB 8: MARKDOWN STUDIO */}
         {activeTab === 'markdown' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div className={`p-2.5 rounded-xl border ${
@@ -839,11 +1104,10 @@ export const AlignEditorPreview: React.FC = () => {
             }`}>
               <div className="text-[10px] font-bold text-slate-400 uppercase mb-1.5">Markdown Source</div>
               <div className="space-y-1 text-[10.5px] leading-relaxed text-slate-500">
-                <div># Release v2.4 Notes</div>
-                <div>- [x] Offline PWA Support</div>
-                <div>- [x] Secret Shield Masking</div>
-                <div>| Tool | Engine |</div>
-                <div>| Diff | Monaco |</div>
+                <div># Align v1.1.47 Release</div>
+                <div>- [x] 8+ Workspaces & Studios</div>
+                <div>- [x] 5 Design Studio Tools</div>
+                <div>- [x] 16 Quick-Access Utilities</div>
               </div>
             </div>
             <div className={`p-2.5 rounded-xl border font-sans ${
@@ -851,30 +1115,30 @@ export const AlignEditorPreview: React.FC = () => {
             }`}>
               <div className="text-[10px] font-mono font-bold text-[#ff6b00] uppercase mb-1.5">GFM Live Preview</div>
               <div className="space-y-1.5 text-[11px]">
-                <div className="font-bold text-sm">Release v2.4 Notes</div>
+                <div className="font-bold text-sm">Align v1.1.47 Release</div>
                 <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
-                  <Check className="w-3 h-3" /> <span>Offline PWA Support</span>
+                  <Check className="w-3 h-3" /> <span>8+ Workspaces & Studios</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
-                  <Check className="w-3 h-3" /> <span>Secret Shield Masking</span>
+                  <Check className="w-3 h-3" /> <span>5 Design Studio Tools</span>
                 </div>
-                <div className={`p-1.5 rounded border text-[10px] font-mono ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
-                  Diff → Monaco Engine
+                <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
+                  <Check className="w-3 h-3" /> <span>16 Quick-Access Utilities</span>
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* TAB 5: DEV TOOLBOX (13 TOOLS) */}
+        {/* TAB 9: DEV TOOLBOX (16 TOOLS) */}
         {activeTab === 'toolbox' && (
           <div className="space-y-2.5">
             <div className="flex flex-wrap gap-1.5">
               {[
+                { id: 'env', label: '.env Compare' },
+                { id: 'curl', label: 'cURL → Fetch' },
+                { id: 'zod', label: 'JSON → TS/Zod' },
                 { id: 'jwt', label: 'JWT Inspector' },
-                { id: 'regex', label: 'Regex Lab' },
-                { id: 'cron', label: 'Cron Parser' },
-                { id: 'hash', label: 'Hash & SHA' },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -888,34 +1152,34 @@ export const AlignEditorPreview: React.FC = () => {
                   {t.label}
                 </button>
               ))}
-              <span className="px-2 py-1 text-[10px] text-slate-400">+9 more tools</span>
+              <span className="px-2 py-1 text-[10px] text-slate-400">+12 more tools</span>
             </div>
 
             <div className={`p-2.5 rounded-xl border text-[10.5px] leading-relaxed ${
               isDark ? 'bg-[#090b10] border-[#222736]' : 'bg-[#f8faff] border-[#dce4f5]'
             }`}>
+              {activeTool === 'env' && (
+                <div className="space-y-1">
+                  <div className="text-[#ff6b00] font-bold">.env.local vs .env.production (Secret Shield ON)</div>
+                  <div>API_URL: <span className="text-amber-600">CHANGED</span> · STRIPE_KEY: <span className="text-emerald-600">MASKED (••••)</span> · SENTRY_DSN: <span className="text-rose-500">MISSING</span></div>
+                </div>
+              )}
+              {activeTool === 'curl' && (
+                <div>
+                  <div className="text-[#ff6b00] font-bold mb-1">Converted to JS Fetch / Axios / Python requests:</div>
+                  <div>await fetch("https://api.vaptechsol.com/v1", &#123; method: "POST" &#125;);</div>
+                </div>
+              )}
+              {activeTool === 'zod' && (
+                <div>
+                  <div className="text-[#ff6b00] font-bold mb-1">Inferred Zod Schema & Mock Data (JSON/CSV):</div>
+                  <div>const UserSchema = z.object(&#123; id: z.string().uuid(), active: z.boolean() &#125;);</div>
+                </div>
+              )}
               {activeTool === 'jwt' && (
                 <div>
                   <div className="text-[#ff6b00] font-bold mb-1">Decoded JWT Claims (Local Only):</div>
                   <div>&#123; "sub": "usr_409", "role": "admin", "exp": "2026-12-31T23:59Z" &#125;</div>
-                </div>
-              )}
-              {activeTool === 'regex' && (
-                <div>
-                  <div className="text-[#ff6b00] font-bold mb-1">Pattern: /^sk_live_[a-zA-Z0-9]+$/g</div>
-                  <div className="text-emerald-600">✓ 2 matches highlighted · Capture Group $1 verified</div>
-                </div>
-              )}
-              {activeTool === 'cron' && (
-                <div>
-                  <div className="text-[#ff6b00] font-bold mb-1">Expression: 0 9 * * 1-5</div>
-                  <div>"At 09:00 AM, Monday through Friday" • Next 5 run times computed locally</div>
-                </div>
-              )}
-              {activeTool === 'hash' && (
-                <div>
-                  <div className="text-[#ff6b00] font-bold mb-1">SHA-256 Digest (Web Crypto API):</div>
-                  <div className="break-all text-slate-500">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</div>
                 </div>
               )}
             </div>
@@ -928,7 +1192,9 @@ export const AlignEditorPreview: React.FC = () => {
         }`}>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-            <span className="font-semibold text-emerald-600">100% Client-Side • Zero Server Storage</span>
+            <span className="font-semibold text-emerald-600">100% Client-Side</span>
+            <span>•</span>
+            <span className="font-mono">v1.1.47</span>
           </div>
 
           <a
